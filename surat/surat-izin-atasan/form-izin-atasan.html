@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Buat Surat Izin Atasan - SIMAS</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+    <div class="app-layout">
+        <nav class="sidebar"></nav>
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Buat Surat Izin Atasan Langsung</h1>
+                <p>Isi detail pegawai yang akan diberi izin dan lihat pratinjau di sebelah kanan.</p>
+            </header>
+
+            <div class="form-preview-layout">
+                <section class="form-section">
+                    <div class="card">
+                        <form id="suratForm" data-kategori="IJIN_ATASAN" data-template="template-izin-atasan.docx">
+                            <h4>Detail Pegawai yang Diberi Izin</h4>
+                            <div class="form-group"><label for="namaPenerima">Nama</label><input type="text" id="namaPenerima" placeholder="Masukkan Nama" required></div>
+                            <div class="form-group"><label for="nuptkPenerima">NUPTK</label><input type="text" id="nuptkPenerima" placeholder="Masukkan NUPTK" required></div>
+                            <div class="form-grid">
+                                <div class="form-group"><label for="nipPenerima">NIP</label><input type="text" id="nipPenerima" placeholder="Masukkan NIP"></div>
+                                <div class="form-group"><label for="pangkatPenerima">Pangkat/Gol</label><input type="text" id="pangkatPenerima" placeholder="Masukkan Pangkat/Gol"></div>
+                            </div>
+                            <div class="form-group"><label for="jabatanPenerima">Jabatan</label><input type="text" id="jabatanPenerima" placeholder="Masukkan Jabatan" required></div>
+                            <div class="form-group"><label for="instansiPenerima">Instansi</label><input type="text" id="instansiPenerima" placeholder="Masukkan Instansi" required></div>
+                            
+                            <h4>Detail Surat</h4>
+                            <div class="form-group"><label for="isi">Tujuan Pemberian Izin</label><textarea id="isi" rows="5" required placeholder="Masukkan Tujuan Izin"></textarea></div>
+
+                            <div class="form-group"><label for="pengirim">Nama Pengirim/Jabatan (Untuk Arsip)</label><input type="text" id="pengirim" placeholder="Masukkan Nama Pembuat Surat dan Jabatan" required></div>
+                            
+                            <button type="submit" id="buatSuratBtn"><span class="btn-text">Buat & Unduh Surat</span><span class="loader" style="display:none;"></span></button>
+                            <p id="status"></p>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="preview-section">
+                    <div class="preview-document">
+                        <div class="preview-kop"><img src="/assets/images/logopkp.png" alt="Logo" class="kop-logo"><div class="kop-text-container"><p><strong>PEMERINTAH KABUPATEN PANGKAJENE DAN KEPULAUAN</strong></p><p><strong>DINAS PENDIDIKAN DAN KEBUDAYAAN</strong></p><p><strong>UPT SDN 39 BATILING</strong></p><p><strong>WILAYAH II KEC. LABAKKANG</strong></p><p class="alamat-kop">Alamat : Batiling, Desa Batara, Kec. Labakkang, Kab. Pangkep Kode Pos 90653 NPSN : 69900582</p></div></div>
+                        <hr class="garis-kop">
+                        <div class="preview-judul">
+                            <p><strong><u>SURAT IZIN ATASAN LANGSUNG</u></strong></p>
+                            <p>NOMOR: [Nomor Surat Otomatis]</p>
+                        </div>
+                        <div class="preview-body">
+                            <p>Yang bertanda tangan di bawah ini,</p>
+                            <table class="preview-table">
+                                <tr><td>Nama</td><td>: MUSDALIFAH, S.Pd</td></tr>
+                                <tr><td>NUPTK</td><td>: 4752746647300022</td></tr>
+                                <tr><td>NIP (jika ada)</td><td>: 19680420 199305 2 001</td></tr>
+                                <tr><td>Pangkat/Gol</td><td>: Pembina Tk. I, IV/b</td></tr>
+                                <tr><td>Jabatan</td><td>: KEPALA SEKOLAH</td></tr>
+                                <tr><td>Instansi</td><td>: UPT SDN 39 BATILING KEC. LABAKKANG</td></tr>
+                            </table>
+                            <p>Dengan ini memberi izin kepada,</p>
+                            <table class="preview-table">
+                                <tr><td>Nama</td><td>: <span id="preview-namaPenerima">[Nama]</span></td></tr>
+                                <tr><td>NUPTK</td><td>: <span id="preview-nuptkPenerima">[NUPTK]</span></td></tr>
+                                <tr><td>NIP (jika ada)</td><td>: <span id="preview-nipPenerima">[NIP]</span></td></tr>
+                                <tr><td>Pangkat/Gol</td><td>: <span id="preview-pangkatPenerima">[Pangkat/Gol]</span></td></tr>
+                                <tr><td>Jabatan</td><td>: <span id="preview-jabatanPenerima">[Jabatan]</span></td></tr>
+                                <tr><td>Instansi</td><td>: <span id="preview-instansiPenerima">[Instansi]</span></td></tr>
+                            </table>
+                            <p class="paragraf-isi" id="preview-isi">[Tujuan Pemberian Izin]</p>
+                            <p>Demikian surat izin dibuat, untuk dapat dipergunakan sebagaimana mestinya,</p>
+                        </div>
+                        <div class="preview-ttd">
+                            <p>Pangkep, <span id="preview-tanggal">[Tanggal Hari Ini]</span></p>
+                            <div class="spasi-ttd" style="height: 100px;"></div>
+                            <p><strong class="nama-ttd"><u>MUSDALIFAH, S.Pd</u></strong></p>
+                            <p>NIP. 19680420 199305 2 001</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/pizzip@3.2.0/dist/pizzip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/docxtemplater@3.66.7/build/docxtemplater.min.js"></script>
+    
+    <script src="previewSuratIzinAtasan.js"></script>
+    <script src="/main.js"></script>
+</body>
+</html>

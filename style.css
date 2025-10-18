@@ -1,0 +1,415 @@
+/* =================================================================
+   1. KONFIGURASI DASAR & FONT
+   ================================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #3B82F6; --primary-hover: #2563EB;
+    --secondary-color: #1F2937; --background-color: #F9FAFB;
+    --sidebar-bg: #FFFFFF; --card-bg: #FFFFFF;
+    --text-color: #374151; --text-muted: #6B7280; --border-color: #E5E7EB;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --radius-md: 0.5rem; --radius-lg: 0.75rem; --transition-speed: 0.2s;
+}
+body {
+    font-family: 'Inter', sans-serif; background-color: var(--background-color);
+    color: var(--text-color); margin: 0; font-size: 16px;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+
+/* =================================================================
+   2. LAYOUT UTAMA & SIDEBAR
+   ================================================================= */
+.app-layout { display: flex; }
+.sidebar {
+    width: 260px; background-color: var(--sidebar-bg); height: 100vh;
+    position: fixed; top: 0; left: 0; border-right: 1px solid var(--border-color);
+    padding: 1.5rem 0; box-sizing: border-box; display: flex; flex-direction: column;
+}
+.sidebar-header { padding: 0 2rem 1.5rem 2rem; font-size: 1.75rem; font-weight: 700; color: var(--primary-color); }
+.sidebar ul { list-style: none; padding: 0; margin: 0; }
+.sidebar .nav-link {
+    display: flex; align-items: center; gap: 16px; padding: 14px 2rem;
+    margin: 0.25rem 1rem; text-decoration: none; color: var(--text-muted);
+    font-weight: 500; transition: all var(--transition-speed) ease-in-out; border-radius: var(--radius-md);
+}
+.sidebar .nav-link:hover { background-color: #F3F4F6; color: var(--primary-color); }
+.sidebar .nav-link.active { color: var(--primary-color); background-color: #EFF6FF; font-weight: 600; }
+.material-symbols-outlined { font-size: 24px; }
+
+/* =================================================================
+   3. KONTEN UTAMA & HEADER HALAMAN
+   ================================================================= */
+.main-content {
+    margin-left: 260px; width: calc(100% - 260px); padding: 2.5rem;
+    box-sizing: border-box; opacity: 0; animation: fadeIn 0.5s ease-in-out forwards;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.page-header h1 { font-size: 2rem; font-weight: 700; margin: 0 0 0.5rem 0; color: var(--secondary-color); }
+.page-header p { margin: 0 0 2.5rem 0; color: var(--text-muted); font-size: 1.1rem; }
+
+/* =================================================================
+   4. KOMPONEN CARD & HALAMAN LANDING
+   ================================================================= */
+.card {
+    background-color: var(--card-bg); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm); border: 1px solid var(--border-color);
+    padding: 2rem; margin-bottom: 2rem;
+}
+#landingSection.landing-body { /* Gunakan ID */
+    position: fixed; /* Tampilkan di atas segalanya */
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; justify-content: center; align-items: center;
+    background: linear-gradient(135deg, var(--primary-color), #60A5FA);
+    color: white; text-align: center;
+    z-index: 200; /* Pastikan di atas sidebar */
+}
+.landing-container { opacity: 0; animation: fadeInLanding 1s ease-in-out 0.5s forwards; transform: translateY(20px); }
+@keyframes fadeInLanding { to { opacity: 1; transform: translateY(0); } }
+.landing-title { font-size: 5rem; font-weight: 700; margin: 0; }
+.landing-subtitle { font-size: 1.5rem; margin: 0.5rem 0; letter-spacing: 1px; }
+.landing-school { font-size: 1.2rem; margin-top: 1.5rem; font-weight: 500; }
+
+/* =================================================================
+   5. DASBOR: STATISTIK & GRAFIK
+   ================================================================= */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+.stat-card { background: linear-gradient(135deg, var(--primary-color), #60A5FA); color: white; border: none; }
+.stat-card h3 { font-size: 1rem; font-weight: 500; }
+.stat-number { font-size: 2.5rem; font-weight: 700; }
+.chart-container { position: relative; height: 400px; }
+
+/* =================================================================
+   6. TABEL
+   ================================================================= */
+.table-container { max-height: 450px; overflow-y: auto; }
+.table-container.full-height { max-height: none; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
+thead th { background-color: #F9FAFB; font-weight: 600; font-size: 0.875rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+tbody tr:hover { background-color: #F9FAFB; }
+tbody tr td:first-child { font-weight: 500; }
+
+/* =================================================================
+   7. FORMULIR
+   ================================================================= */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.form-group { margin-bottom: 1.5rem; }
+label { display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.875rem; }
+input[type="text"], textarea, select {
+    width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md);
+    box-sizing: border-box; font-size: 1rem; font-family: 'Inter', sans-serif;
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+input[type="text"]:focus, textarea:focus, select:focus {
+    border-color: var(--primary-color); outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+button {
+    min-width: 250px; padding: 12px 20px; background-color: var(--primary-color);
+    color: white; border: none; border-radius: var(--radius-md); font-size: 1rem;
+    font-weight: 600; cursor: pointer; transition: all var(--transition-speed) ease;
+    display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+}
+button:hover { background-color: var(--primary-hover); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+button:disabled { background-color: #9CA3AF; cursor: not-allowed; transform: none; box-shadow: none; }
+#status { display: inline-block; margin-left: 1rem; font-weight: 500; }
+.loader { border: 3px solid rgba(255,255,255,0.3); border-top: 3px solid #fff; border-radius: 50%; width: 18px; height: 18px; animation: spin 1s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* =================================================================
+   8. GAYA HALAMAN PILIH KATEGORI
+   ================================================================= */
+.kategori-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.kategori-card {
+    background-color: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-color);
+    padding: 2rem; text-decoration: none; color: var(--text-color);
+    transition: all var(--transition-speed) ease-in-out; display: flex;
+    flex-direction: column; align-items: center; text-align: center;
+}
+.kategori-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--primary-color); }
+.kategori-card .material-symbols-outlined {
+    font-size: 48px; color: var(--primary-color); margin-bottom: 1rem;
+    background-color: #EFF6FF; padding: 1rem; border-radius: 50%;
+}
+.kategori-card h3 { margin: 0 0 0.5rem 0; color: var(--secondary-color); }
+.kategori-card p { margin: 0; color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+.display-box {
+    width: 100%; padding: 12px; background-color: #F9FAFB; border: 1px solid var(--border-color);
+    border-radius: var(--radius-md); box-sizing: border-box; font-size: 1rem;
+    font-weight: 500; color: var(--secondary-color);
+}
+
+/* =================================================================
+   9. GAYA FORM KHUSUS
+   ================================================================= */
+#form-khusus-container { margin: 1.5rem 0; padding-top: 1.5rem; border-top: 1px solid var(--border-color); }
+#form-khusus-container h4 { margin: 0 0 1.5rem 0; font-size: 1.1rem; color: var(--secondary-color); }
+
+/* =================================================================
+   10. GAYA LAYOUT FORM & PRATINJAU (TAMBAHAN)
+   ================================================================= */
+
+.form-preview-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.form-section {
+    flex: 1;
+    min-width: 450px;
+}
+
+.preview-section {
+    flex: 1.2;
+    min-width: 500px;
+}
+
+.preview-document {
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    padding: 2.5rem;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    color: #000;
+    line-height: 1.5;
+}
+
+.preview-kop {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    line-height: 1.2;
+    font-size: 14pt;
+}
+.kop-logo {
+    width: 75px;
+    height: 95px;
+}
+.kop-text-container {
+    flex-grow: 1;
+    text-align: center;
+}
+.preview-kop p {
+    margin: 0;
+}
+.preview-kop .alamat-kop {
+    font-size: 10pt;
+}
+
+.garis-kop {
+    border: 0;
+    border-top: 3px solid #000;
+    margin: 0.5rem 0;
+}
+
+.preview-judul {
+    text-align: center;
+    margin: 1.5rem 0;
+}
+.preview-judul p {
+    margin: 0.25rem 0;
+}
+
+.preview-body p {
+    margin: 1.5rem 0;
+}
+.preview-body .paragraf-isi {
+    text-align: justify;
+}
+
+.preview-table {
+    border-collapse: collapse;
+    margin-left: 2rem;
+}
+.preview-table td {
+    padding: 2px 5px;
+    vertical-align: top;
+}
+.preview-table td:first-child {
+    width: 120px;
+}
+
+.preview-ttd {
+    margin-top: 3rem;
+    text-align: right;
+}
+.preview-ttd p {
+    margin: 0;
+}
+.preview-ttd .spasi-ttd {
+    height: 70px;
+}
+.preview-ttd .nama-ttd {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .form-section, .preview-section {
+        flex-basis: 100%;
+    }
+}
+
+/* =================================================================
+   12. GAYA TABEL PRATINJAU PIP (TAMBAHAN)
+   ================================================================= */
+.preview-pip-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 11pt;
+}
+
+.preview-pip-table th, 
+.preview-pip-table td {
+    border: 1px solid #000;
+    padding: 8px;
+    text-align: left;
+}
+
+.preview-pip-table thead th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* =================================================================
+   13. [BARU] GAYA KHUSUS UNTUK INPUT TANGGAL
+   ================================================================= */
+input[type="date"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: transparent;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-sizing: border-box;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+    position: relative;
+    color: var(--text-color);
+}
+
+/* Gaya saat focus, sama seperti input lainnya */
+input[type="date"]:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Menambahkan ikon kalender menggunakan pseudo-element */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" viewBox="0 0 24 24"><path fill="%236B7280" d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z"/></svg>') no-repeat;
+    background-position: right 12px center;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+/* Mengubah warna ikon saat input di-hover atau focus */
+input[type="date"]:hover::-webkit-calendar-picker-indicator,
+input[type="date"]:focus::-webkit-calendar-picker-indicator {
+    opacity: 1;
+}
+
+/* =================================================================
+   14. [BARU] GAYA FILTER RIWAYAT
+   ================================================================= */
+.filter-controls {
+    display: flex;
+    flex-wrap: wrap; /* Agar responsif di layar kecil */
+    gap: 1.5rem;
+    margin-bottom: 2rem; /* Jarak sebelum tabel */
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 2rem;
+}
+
+.filter-controls .form-group {
+    flex: 1; /* Biar lebarnya terbagi */
+    min-width: 250px; /* Lebar minimum sebelum wrap */
+    margin-bottom: 0; /* Hapus margin bawah default dari form-group */
+}
+
+.filter-controls input[type="text"],
+.filter-controls select {
+    width: 100%; /* Pastikan mengisi .form-group */
+}
+
+/* =================================================================
+   15. GAYA TOMBOL & MODAL 
+   ================================================================= */
+
+/* Tombol di Halaman Riwayat */
+.btn-regenerate {
+    background-color: #10B981; /* Hijau */
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 8px 12px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    white-space: nowrap; 
+}
+.btn-regenerate:hover {
+    background-color: #059669;
+    transform: translateY(-1px);
+}
+.btn-regenerate:disabled {
+    background-color: #9CA3AF;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* CSS untuk Modal Pratinjau */
+.modal-overlay {
+    display: none; position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%; background: rgba(0,0,0,0.6);
+    z-index: 100;
+}
+.modal-container {
+    display: none; position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%; max-width: 850px;
+    height: 90vh; background: #fff;
+    border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+    z-index: 101; display: none;
+    flex-direction: column;
+}
+.modal-header {
+    padding: 1rem 1.5rem; border-bottom: 1px solid var(--border-color);
+    display: flex; justify-content: space-between; align-items: center;
+}
+.modal-header h3 { margin: 0; }
+.modal-header .close-btn {
+    font-size: 1.5rem; cursor: pointer; color: var(--text-muted);
+    border: none; background: none;
+}
+.modal-body {
+    flex-grow: 1; overflow-y: auto; padding: 1.5rem;
+    background: #F9FAFB;
+    /* Style untuk pratinjau mammoth.js */
+    font-family: 'Times New Roman', Times, serif;
+    color: #000;
+}
+.modal-body h4 {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 500; color: var(--text-muted);
+}
+.modal-footer {
+    padding: 1rem 1.5rem; border-top: 1px solid var(--border-color);
+    display: flex; justify-content: flex-end; gap: 1rem;
+    background: #F9FAFB;
+}
+.modal-footer button { min-width: 120px; }
+.btn-secondary {
+    background-color: var(--card-bg); color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+.btn-secondary:hover { background-color: #F3F4F6; }

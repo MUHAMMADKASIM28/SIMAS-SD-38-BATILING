@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasbor - SIMAS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+    <div id="landingSection" class="landing-body" style="display: none;"> <div class="landing-container">
+            <h1 class="landing-title">SIMAS</h1>
+            <p class="landing-subtitle">SISTEM INFORMASI MANAJEMEN SURAT</p>
+            <p class="landing-school">UPT SDN 39 BATILING</p>
+        </div>
+    </div>
+
+    <div class="app-layout" style="display: none;"> <nav class="sidebar"></nav>
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Dasbor Analitik</h1>
+                <p>Ringkasan data surat masuk secara visual.</p>
+            </header>
+            <div class="stats-grid">
+                <div class="card stat-card">
+                    <h3>Surat Hari Ini</h3>
+                    <p id="totalHarian" class="stat-number">...</p>
+                </div>
+                <div class="card stat-card">
+                    <h3>Surat Minggu Ini</h3>
+                    <p id="totalMingguan" class="stat-number">...</p>
+                </div>
+                <div class="card stat-card">
+                    <h3>Surat Bulan Ini</h3>
+                    <p id="totalBulanan" class="stat-number">...</p>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Grafik Arsip Surat</h3>
+                <div class="chart-container">
+                    <canvas id="suratChart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

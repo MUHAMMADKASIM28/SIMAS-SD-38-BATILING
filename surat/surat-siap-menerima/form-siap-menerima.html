@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Buat Surat Siap Menerima - SIMAS</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+    <div class="app-layout">
+        <nav class="sidebar"></nav>
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Buat Surat Keterangan Siap Menerima</h1>
+                <p>Isi form di sebelah kiri dan lihat pratinjau di sebelah kanan.</p>
+            </header>
+            
+            <div class="form-preview-layout">
+                <section class="form-section">
+                    <div class="card">
+                        <form id="suratForm" data-kategori="SIAP_MENERIMA" data-template="template-siap-menerima.docx">
+                            <h4>Detail Siswa</h4>
+                            <div class="form-group"><label for="namaSiswa">Nama Siswa</label><input type="text" id="namaSiswa" placeholder="Masukkan Nama Siswa" required></div>
+                            <div class="form-group"><label for="kelasSiswa">Kelas</label><input type="text" id="kelasSiswa" placeholder="Contoh: I (Satu)" required></div>
+                            <div class="form-grid">
+                                <div class="form-group"><label for="tempatLahir">Tempat Lahir</label><input type="text" id="tempatLahir" placeholder="Masukkan Tempat Lahir" required></div>
+                                <div class="form-group"><label for="tanggalLahir">Tanggal Lahir</label><input type="date" id="tanggalLahir" required></div>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group"><label for="jenisKelamin">Jenis Kelamin</label><select id="jenisKelamin" required><option value="" disabled selected>Pilih Jenis Kelamin</option><option value="Laki Laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select></div>
+                                <div class="form-group"><label for="agamaSiswa">Agama</label><select id="agamaSiswa" required><option value="" disabled selected>Pilih Agama</option><option value="Islam">Islam</option><option value="Kristen Protestan">Kristen Protestan</option><option value="Kristen Katolik">Kristen Katolik</option><option value="Hindu">Hindu</option><option value="Buddha">Buddha</option><option value="Khonghucu">Khonghucu</option></select></div>
+                            </div>
+                            
+                            <h4>Detail Orang Tua/Wali</h4>
+                            <div class="form-grid">
+                                <div class="form-group"><label for="namaAyah">Nama Ayah</label><input type="text" id="namaAyah" placeholder="Masukkan Nama Ayah" required></div>
+                                <div class="form-group"><label for="namaIbu">Nama Ibu</label><input type="text" id="namaIbu" placeholder="Masukkan Nama Ibu" required></div>
+                            </div>
+                            <div class="form-group"><label for="pengirim">Nama Pengirim/Jabatan</label><input type="text" id="pengirim" placeholder="Masukkan Nama Pembuat Surat dan Jabatan" required></div>
+                            <button type="submit" id="buatSuratBtn"><span class="btn-text">Buat & Unduh Surat</span><span class="loader" style="display:none;"></span></button>
+                            <p id="status"></p>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="preview-section">
+                    <div class="preview-document">
+                        <div class="preview-kop"><img src="/assets/images/logopkp.png" alt="Logo" class="kop-logo"><div class="kop-text-container"><p><strong>PEMERINTAH KABUPATEN PANGKAJENE DAN KEPULAUAN</strong></p><p><strong>DINAS PENDIDIKAN DAN KEBUDAYAAN</strong></p><p><strong>UPT SDN 39 BATILING</strong></p><p><strong>WILAYAH II KEC. LABAKKANG</strong></p><p class="alamat-kop">Alamat : Batiling, Desa Batara, Kec. Labakkang, Kab. Pangkep Kode Pos 90653 NPSN : 69900582</p></div></div>
+                        <hr class="garis-kop">
+                        <div class="preview-judul">
+                            <p><strong><u>SURAT KETERANGAN SIAP MENERIMA</u></strong></p>
+                            <p>Nomor: [Nomor Surat Otomatis]</p>
+                        </div>
+                        <div class="preview-body">
+                            <p>Yang bertanda tangan di bawah ini Kepala Sekolah UPT SDN 39 Batiling:</p>
+                            <table class="preview-table">
+                                <tr><td>Nama</td><td>: MUSDALIFAH, S.Pd</td></tr>
+                                <tr><td>NIP</td><td>: 196804201993052001</td></tr>
+                                <tr><td>Pangkat/Gol</td><td>: Pembina / IVb</td></tr>
+                                <tr><td>Jabatan</td><td>: Kepala Sekolah</td></tr>
+                            </table>
+                            <p>Dengan ini menerangkan bahwa siap menerima siswa pindahan, seperti yang tersebut Namanya di bawah ini setelah lengkap persyaratan dari dinas Pendidikan sekolah asal :</p>
+                            <table class="preview-table">
+                                <tr><td>Nama</td><td>: <span id="preview-namaSiswa">[Nama Siswa]</span></td></tr>
+                                <tr><td>Kelas</td><td>: <span id="preview-kelasSiswa">[Kelas]</span></td></tr>
+                                <tr><td>Tempat/tgl lahir</td><td>: <span id="preview-tempatLahir">[Tempat Lahir]</span>, <span id="preview-tanggalLahir">[Tanggal Lahir]</span></td></tr>
+                                <tr><td>Jenis Kelamin</td><td>: <span id="preview-jenisKelamin">[Jenis Kelamin]</span></td></tr>
+                                <tr><td>Agama</td><td>: <span id="preview-agamaSiswa">[Agama]</span></td></tr>
+                            </table>
+                            <p>Berdasarkan permohonan orangtua/wali :</p>
+                             <table class="preview-table">
+                                <tr><td>Ayah</td><td>: <span id="preview-namaAyah">[Nama Ayah]</span></td></tr>
+                                <tr><td>Ibu</td><td>: <span id="preview-namaIbu">[Nama Ibu]</span></td></tr>
+                            </table>
+                            <p>Demikian surat keterangan Pindah ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.</p>
+                        </div>
+                        <div class="preview-ttd">
+                            <p>Batiling, <span id="preview-tanggal">[Tanggal Hari Ini]</span></p>
+                            <p>Kepala UPT SDN 39 Batiling</p>
+                            <div class="spasi-ttd"></div>
+                            <p><strong class="nama-ttd"><u>MUSDALIFAH,S.Pd</u></strong></p>
+                            <p>NIP. 196804201993052001</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/pizzip@3.1.5/dist/pizzip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/docxtemplater@3.42.2/build/docxtemplater.js"></script>
+    
+    <script src="previewSuratSiapMenerima.js"></script>
+    <script src="/main.js"></script>
+</body>
+</html>
